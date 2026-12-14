@@ -1,0 +1,17 @@
+{
+  "name": "policy-pager",
+  "version": "0.1.0",
+  "description": "Pages your phone (ntfy) when a 1Claw access policy or approval changes, via org webhooks",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.18" },
+  "bin": { "policy-pager": "src/policy-pager.ts" },
+  "scripts": {
+    "policy-pager": "node src/policy-pager.ts",
+    "build": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "smoke": "ONECLAW_SMOKE=1 node --env-file-if-exists=.env --test test/smoke.test.ts"
+  },
+  "dependencies": { "@1claw/sdk": "^0.63.21" },
+  "devDependencies": { "@types/node": "^22.20.7", "typescript": "^5.9.3" }
+}
